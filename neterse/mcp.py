@@ -413,13 +413,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     try:
         from fastmcp.server import create_proxy
     except ImportError:
-        try:                                      # pre-3.3 spelling
-            from fastmcp import FastMCP
-        except ImportError:
-            parser.error(
-                "the proxy needs fastmcp — pip install 'neterse[mcp]'"
-            )
-        create_proxy = FastMCP.as_proxy
+        parser.error("the proxy needs fastmcp — pip install 'neterse[mcp]'")
 
     if is_url:
         backend: Any = upstream[0]
