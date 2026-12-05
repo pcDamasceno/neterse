@@ -80,7 +80,7 @@ def test_listed_tools_shed_the_output_schema_while_dedupe_is_on():
 
     async def scenario(server):
         async with asyncio.timeout(10), Client(server, timeout=5) as client:
-            return {t.name: t.outputSchema for t in await client.list_tools()}
+            return {t.name: t.output_schema for t in await client.list_tools()}
 
     schemas = asyncio.run(scenario(_server()))
     assert schemas["tenants_obj"] is None

@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.9.0 — 2026-12-05
+
+The `mcp` extra moves to FastMCP 4. Nothing changes without that extra.
+
+- `neterse[mcp]` (and so `neterse[all]`) now requires `fastmcp>=4.2.7,<5`
+  and `mcp>=2.3.0,<3` (MCP SDK 2, protocol 2026-07-28). Projects that pin
+  FastMCP 3 stay on neterse 0.8 or install without the `mcp` extra; the
+  pure seam (`compact_text` / `compact_result`) never needed it.
+- `neterse-mcp` and `CompactMiddleware` are unchanged in behaviour. The proxy
+  still reaches older upstream servers: FastMCP 4 falls back to the
+  pre-2026 handshake. Checked against FastMCP 3 servers over HTTP.
+- The proxy's fallback to the pre-3.3 `FastMCP.as_proxy` spelling is removed
+  (FastMCP 4 has only `create_proxy`).
+
 ## 0.8.0 — 2026-11-21
 
 A string is no longer always opaque to the parsed tier: one that is provably

@@ -7,7 +7,7 @@ build-backend = "setuptools.build_meta"
 # by an abandoned 2019 package. Distribution, import, and CLI
 # share the one name.
 name = "neterse"
-version = "0.8.0"                     # keep in lockstep with neterse.__version__
+version = "0.9.0"                     # keep in lockstep with neterse.__version__
 description = "neterse — minimum-token renderings of network CLI output for LLM agents. The `| brief` the vendor never shipped."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -67,9 +67,11 @@ tokens = ["tiktoken"]
 # that compacts ANY server's results from the client's config seam, and
 # CompactMiddleware for FastMCP servers you author. The pure seam
 # (compact_text / compact_result) is stdlib and works without this.
-# Supported 3.x API; these floors include the October 2026 security fixes.
+# Supported 4.x API (MCP SDK 2, protocol 2026-07-28; the SDK still serves
+# and reaches pre-2026 peers). One major at a time: the lockfile and CI test
+# exactly what users resolve.
 # A future major needs an integration-test pass before widening this range.
-mcp = ["fastmcp>=3.4.10,<4", "mcp>=1.30.0,<2"]
+mcp = ["fastmcp>=4.2.7,<5", "mcp>=2.3.0,<3"]
 #
 # --- aggregates --------------------------------------------------------
 # Everything above, for people who would rather not track which capability
